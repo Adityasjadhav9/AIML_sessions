@@ -328,3 +328,55 @@ print(alt([1,2,3,4]))
 print(alt([7,4,73,6]))
 
 
+#53 
+from typing import Literal
+
+def set_status(website: str,status: Literal["active", "inactive", "maintenance"])->str:
+    return f"{website} name has status {status}"
+
+print(set_status("Google", "active"))
+print(set_status("Facebook", "inactive"))
+print(set_status("Amazon", "maintenance"))
+
+#54
+
+from typing import Literal
+
+def payment_method(name: str,payment: Literal["cash", "upi", "card"])->str:
+    return f"{name} selected {payment} payment"
+
+print(payment_method("Aditya", "upi"))
+print(payment_method("Rahul", "cash"))
+print(payment_method("Ram", "card"))
+
+#55
+from enum import Enum
+
+class Department(Enum):
+    IT = "information Technology"
+    HR = "Human Resources"
+    SALES = "sales"
+def assign_department(employee: str,department: Department)->str:
+    return f"{employee} belongs to {department.name},department.value ={department.value}"
+
+print(assign_department("Aditya", Department.IT))
+print(assign_department("Rahul", Department.HR))
+print(assign_department("Ram", Department.SALES))
+
+#56
+
+from enum import Enum
+
+class OrderStatus(Enum):
+    PENDING = "pending"
+    SHIPPED = "shipped"
+    DELIVERED = "delivered"
+
+def check_order(order_id: int,status: OrderStatus)->str:
+    return f"order {order_id:} has status name {status.name} and value {status.value}"
+print(check_order(101, OrderStatus.PENDING))
+print(check_order(102, OrderStatus.SHIPPED))
+print(check_order(103, OrderStatus.DELIVERED))
+
+
+

@@ -136,4 +136,57 @@ def get_person_name(one_person)->str:
 p = Person('ram')
 print(get_person_name(p))
 
- "/c/Users/Aditya Jadhav/OneDrive/Documents/Desktop/python_AIML"
+# "/c/Users/Aditya Jadhav/OneDrive/Documents/Desktop/python_AIML"
+
+#Litrals in Typhint
+
+from typing import Literal
+
+def set_access(name: str,role:Literal["admin ","editor","viwer"])->str:
+    return f"{name} has a {role} permission"
+
+print(set_access("ram","admin"))
+print(set_access("sham","viwer"))
+print(set_access("kirean","xyz"))# it does not show error because of typhint
+
+#Enum in Typhint
+from enum import Enum
+
+class Role(Enum):
+    ADMIN ="admin"
+    EDITOR = "editor"
+    VIWER = "viwer"
+
+def assian_role(user: str,role = Role)->str:
+    return f"{user} has a role name ={role.name},role.value = {role.value}"
+print(assian_role("ram",Role.ADMIN))
+
+print("-"*20) 
+"""
+Q1.SMALL TEST 
+
+Try writing the small product (Basemodel)in your notebook with fields:
+product_id: int,name:str,price:float,in_stock:bool,
+and test it with :
+
+Valid coerced inputs(Product_id = "50",price="199.99",in_stock = "1").
+a broken input inside try / except ValidationError as e: and print e.error_count().
+"""
+#Ans
+
+from pydantic import BaseModel
+from pydantic import ValidationError
+
+class Product(BaseModel):
+    product_id:int
+    name: str
+    price:float
+    in_stock:bool
+
+p1 = Product(product_id=123,name="chair",price=599.99,in_stock=True)
+print("product details =",p1)
+
+try:
+    p2 = Product(product_id="50",price="199.99",in_stock="1")
+except ValidationError as e:
+    print(f"Total no of errors as e found {e.error_count()}")
