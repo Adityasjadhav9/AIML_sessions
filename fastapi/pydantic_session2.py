@@ -185,6 +185,10 @@ class ModelData(BaseModel):
 a = ModelData(model_name="gpt")
 print(a)
 
+print("-" * 50)
+print("-" * 50)
+print("Practice Question ans ")
+
 #Question for practice
 
 """
@@ -198,3 +202,23 @@ metrics: dict[str,float](default to fresh empty dict{}via default_factory)
 
 test creating 2 separate runs and verify run1.run_id != run2.run_id!
 """
+from uuid import UUID, uuid4
+from pydantic import BaseModel
+class ExperimentRun(BaseModel):  
+    experiment_name:str
+    parent_run_id:str|None = None
+    learning_rate:float = 0.001
+    run_id:UUID=Field(default_factory=uuid4)
+    matrics:dict[str,float] = Field(default_factory=dict)
+
+run1 = ExperimentRun(experiment_name="fast run",matrics={
+    'distance':5.59,
+    'time':5.5
+})
+run2 = ExperimentRun(experiment_name="slow run")
+
+print(run1)
+print(run2)
+
+print (run1.run_id != run2.run_id)
+
