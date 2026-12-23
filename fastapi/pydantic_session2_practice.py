@@ -368,3 +368,5 @@ p1 = Product(product_name="mobile",prices={
 
 print(p1)
 print(p1.prices)
+
+#Q39
