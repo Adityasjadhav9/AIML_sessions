@@ -22,6 +22,7 @@ except ValidationError as e:
         print(err['loc'],"->",err['msg'])
 
 print("-"*50)
+
 #string constraints
 
 from typing import Annotated
