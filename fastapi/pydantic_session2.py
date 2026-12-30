@@ -155,6 +155,8 @@ req.stop_sequences.append("hello stop")
 print(req)
 
 print("-"*50)
+print("-"*50)
+print("-"*50)
 
 class Prompt(BaseModel):
     text: str = Field(description="user text value")
